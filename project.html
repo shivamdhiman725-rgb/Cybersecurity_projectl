@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Website Safety Checker</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+        background:#0f172a;
+            color:white;
+                text-align:center;
+                    margin:0;
+                    }
+                    .container{
+                        max-width:600px;
+                            margin:50px auto;
+                                background:#1e293b;
+                                    padding:20px;
+                                        border-radius:10px;
+                                            box-shadow:0 0 15px cyan;
+                                            }
+                                            input{
+                                                width:90%;
+                                                    padding:12px;
+                                                        font-size:16px;
+                                                            border-radius:5px;
+                                                                border:none;
+                                                                    margin-top:10px;
+                                                                    }
+                                                                    button{
+                                                                        margin-top:15px;
+                                                                            padding:12px 25px;
+                                                                                font-size:16px;
+                                                                                    border:none;
+                                                                                        border-radius:5px;
+                                                                                            background:#06b6d4;
+                                                                                                color:white;
+                                                                                                    cursor:pointer;
+                                                                                                    }
+                                                                                                    button:hover{
+                                                                                                        background:#0891b2;
+                                                                                                        }
+                                                                                                        #result{
+                                                                                                            margin-top:20px;
+                                                                                                                font-size:20px;
+                                                                                                                    font-weight:bold;
+                                                                                                                    }
+                                                                                                                    </style>
+
+                                                                                                                    </head>
+
+                                                                                                                    <body>
+
+                                                                                                                    <div class="container">
+                                                                                                                    <h1>🔒 Website Safety Checker</h1>
+
+                                                                                                                    <p>Enter a website URL</p>
+
+                                                                                                                    <input type="text" id="url" placeholder="Example: https://example.com">
+
+                                                                                                                    <br>
+
+                                                                                                                    <button onclick="checkWebsite()">Check Website</button>
+
+                                                                                                                    <div id="result"></div>
+
+                                                                                                                    </div>
+
+                                                                                                                    <script>
+
+                                                                                                                    function checkWebsite(){
+
+                                                                                                                    let url=document.getElementById("url").value.trim().toLowerCase();
+                                                                                                                    let result=document.getElementById("result");
+
+                                                                                                                    if(url==""){
+                                                                                                                    result.innerHTML="⚠ Please enter a website URL.";
+                                                                                                                    result.style.color="orange";
+                                                                                                                    return;
+                                                                                                                    }
+
+                                                                                                                    let score=0;
+                                                                                                                    let reasons=[];
+
+                                                                                                                    // HTTPS Check
+                                                                                                                    if(url.startsWith("https://")){
+                                                                                                                    score+=2;
+                                                                                                                    }else{
+                                                                                                                    reasons.push("Not using HTTPS");
+                                                                                                                    }
+
+                                                                                                                    // HTTP Warning
+                                                                                                                    if(url.startsWith("http://")){
+                                                                                                                    score-=2;
+                                                                                                                    reasons.push("Uses insecure HTTP");
+                                                                                                                    }
+
+                                                                                                                    // IP Address Check
+                                                                                                                    let ip=/https?:\/\/(\d{1,3}\.){3}\d{1,3}/;
+                                                                                                                    if(ip.test(url)){
+                                                                                                                    score-=3;
+                                                                                                                    reasons.push("Uses an IP address instead of a domain");
+                                                                                                                    }
+
+                                                                                                                    // Long URL Check
+                                                                                                                    if(url.length>60){
+                                                                                                                    score-=1;
+                                                                                                                    reasons.push("Very long URL");
+                                                                                                                    }
+
+                                                                                                                    // Suspicious Words
+                                                                                                                    let badWords=[
+                                                                                                                    "login","verify","update","secure-account",
+                                                                                                                    "free","gift","bonus","banking","paypal",
+                                                                                                                    "win","lottery","claim","reward"
+                                                                                                                    ];
+
+                                                                                                                    for(let word of badWords){
+                                                                                                                    if(url.includes(word)){
+                                                                                                                    score-=1;
+                                                                                                                    reasons.push("Contains suspicious keyword: "+word);
+                                                                                                                    }
+                                                                                                                    }
+
+                                                                                                                    // Final Result
+                                                                                                                    if(score>=2){
+                                                                                                                    result.style.color="lightgreen";
+                                                                                                                    result.innerHTML="✅ Looks Safe (Basic Check Only)";
+                                                                                                                    }
+                                                                                                                    else if(score>=0){
+                                                                                                                    result.style.color="yellow";
+                                                                                                                    result.innerHTML="⚠ Be Careful! Check the website before entering personal information.";
+                                                                                                                    }
+                                                                                                                    else{
+                                                                                                                    result.style.color="red";
+                                                                                                                    result.innerHTML="❌ Suspicious Website! Avoid sharing passwords or payment details.";
+                                                                                                                    }
+
+                                                                                                                    if(reasons.length>0){
+                                                                                                                    result.innerHTML+="<br><br><b>Reasons:</b><br>"+reasons.join("<br>");
+                                                                                                                    }
+
+                                                                                                                    }
+
+                                                                                                                    </script>
+
+                                                                                                                    </body>
+                                                                                                                    </html>
